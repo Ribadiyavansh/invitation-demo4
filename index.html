@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavya & Dhruv · Vadodara · 4–6 March 2027</title>
+<meta name="description" content="A pop-up storybook invitation: five chapters, every time, place and dress code.">
+<meta property="og:title" content="Kavya & Dhruv · a story in five chapters">
+<meta property="og:description" content="Open the book: every function, time, map and dress code inside.">
+<meta property="og:image" content="images/og-cover.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a9825a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600&family=Anek+Gujarati:wght@400;500;600&family=Anek+Latin:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Mogra&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#b38a5f; --kraft-d:#8f6a44;
+  --ivory:#f7f0e1; --ivory-d:#e2d6bd;
+  --sky:#9fb6c8; --sky-d:#6e8799;
+  --pista:#aebb98; --pista-d:#7d8c68;
+  --lilac:#a99bb6; --lilac-d:#7b6c8c;
+  --coral:#cf9a86; --coral-d:#a26e5c;
+  --char:#2d2b31; --char-2:#45424b;
+  --silver:#d3d6db; --silver-d:#a9adb4;
+  --ink:#2d2b31; --mute:#6b6670;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Anek Latin",system-ui,sans-serif;
+  --W:340px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[lang=gu]{--display:"Mogra","Fraunces",serif; --body:"Anek Gujarati","Anek Latin",sans-serif}
+html[lang=hi]{--display:"Yatra One","Fraunces",serif; --body:"Anek Devanagari","Anek Latin",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--kraft);color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* ---------- table (kraft paper) ---------- */
+.stage{position:fixed;inset:0;overflow:hidden;touch-action:none;
+  background:
+    radial-gradient(70% 50% at 28% 18%,rgba(255,238,210,.22),transparent 70%),
+    radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(50,30,14,.42) 100%),
+    var(--noise),
+    url(images/kraft.jpg) center/cover,
+    linear-gradient(160deg,#bf9668,#a9805a 60%,#9d754f);
+  perspective:calc(var(--W) * 4.4);
+}
+.scene{position:absolute;left:50%;top:0;width:0;height:0;transform-style:preserve-3d}
+.book{position:absolute;left:calc(var(--W) / -2);top:0;width:var(--W);height:0;transform-style:preserve-3d}
+
+/* every page (leaf) hangs from the crease (top edge) */
+.leaf,.floor{position:absolute;left:0;top:0;width:var(--W);height:calc(var(--W) * 1.2);transform-origin:50% 0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px 2px 4px 4px}
+.face.back{transform:rotateX(180deg);border-radius:4px 4px 2px 2px}
+.leaf.up .face.front{pointer-events:none}
+.leaf:not(.up) .face.back{pointer-events:none}
+
+.paper{background:var(--noise),linear-gradient(var(--ivory),var(--ivory));background-blend-mode:multiply}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(70,50,30,.22),transparent 9%)}   /* gutter shade at the crease (bottom of a standing page) */
+
+.floor-surface{position:absolute;inset:0;border-radius:2px 2px 4px 4px;
+  background:linear-gradient(to bottom,rgba(60,40,22,.3),transparent 9%),radial-gradient(70% 30% at 50% 28%,rgba(70,50,30,.13),transparent 70%),linear-gradient(transparent 70%,rgba(70,50,30,.08)),var(--noise),linear-gradient(#f4ecdc,#ece2cd);
+  box-shadow:0 2px 0 #e9e0cc,0 4px 0 #ddd2bb,0 6px 0 #d3c7ae,0 14px 22px rgba(50,30,10,.35)}
+.floor-print{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-family:"Fraunces",serif;font-style:italic;font-size:calc(var(--W) * .05);color:var(--mute);letter-spacing:.02em}
+.floor-print b{font-style:normal;font-weight:500;color:var(--ink)}
+.floor-lace{position:absolute;left:6%;right:6%;bottom:18%;height:calc(var(--W) * .05);opacity:.5}
+
+/* ---------- pop-up layers ---------- */
+.layer{position:absolute;transform-origin:50% 100%;transform-style:preserve-3d;pointer-events:none;opacity:0}
+.layer svg{display:block;width:100%;height:100%;overflow:visible}
+.layer .cut{filter:drop-shadow(0 calc(var(--W) * .02) calc(var(--W) * .016) rgba(30,20,12,.36))}
+.layer .tap{pointer-events:auto}
+
+/* ---------- the cover: deep blue bookcloth, blind deboss, silver ink ---------- */
+.cover{background:linear-gradient(160deg,#5a7391,#34495f 65%,#2c3d51),url(images/cover-linen.jpg) center/cover,#3a4f69;
+  background-blend-mode:multiply,normal;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 calc(var(--W)*.12) rgba(8,16,28,.5),0 calc(var(--W)*.035) calc(var(--W)*.07) rgba(40,24,10,.5);
+  border-radius:3px 3px 6px 6px;cursor:pointer;overflow:visible}
+.cover .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 60%,rgba(0,0,0,.2) 100%)}
+.cover .hinge{position:absolute;left:0;right:0;top:5%;height:2px;background:rgba(0,0,0,.25);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.cover .deboss{position:absolute;inset:0}
+.cover .deboss svg{width:100%;height:100%}
+.cover .press{fill:#2b3c51;filter:drop-shadow(0 1px 0 rgba(255,255,255,.13)) drop-shadow(0 -1px 0 rgba(0,0,0,.4))}
+.cover .ink{fill:#e3e6ea;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.5)) drop-shadow(0 1px 0 rgba(255,255,255,.1))}
+.cover .ini{font-family:"Fraunces",serif;font-weight:500;font-size:76px;letter-spacing:-1px}
+.cover .ini .amp{font-style:italic;font-weight:400;font-size:50px;fill:#d8b1a3}
+.cover-kick{position:absolute;left:0;right:0;top:16.2%;text-align:center;color:#c2cbd6;font-size:calc(var(--W)*.031);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 -1px 0 rgba(0,0,0,.45)}
+.cover-sub{position:absolute;left:8%;right:8%;top:70%;text-align:center;color:#e8ebef;font-family:var(--display);font-size:calc(var(--W)*.056);line-height:1.3;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+html[lang=en] .cover-sub{font-style:italic;font-family:"Fraunces",serif}
+html[lang=gu] .cover-kick,html[lang=hi] .cover-kick{letter-spacing:.06em;text-transform:none;font-size:calc(var(--W)*.038)}
+.curl{position:absolute;right:0;bottom:0;width:13%;aspect-ratio:1;background:linear-gradient(135deg,transparent 50%,#e4dac4 50%,#f8f2e4 72%,#d4c6a8);border-radius:0 0 6px 0;box-shadow:-2px -2px 6px rgba(0,0,0,.25);animation:curl 2.8s ease-in-out infinite}
+@keyframes curl{0%,100%{width:10%}50%{width:14%}}
+.pages-edge{position:absolute;left:1%;right:1%;bottom:-7px;height:7px;background:repeating-linear-gradient(to bottom,#f3ecdc 0 1px,#d6c9ad 1px 2px);border-radius:0 0 3px 3px;box-shadow:0 4px 8px rgba(40,24,10,.35)}
+.ribbons{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:center;gap:calc(var(--W)*.07);pointer-events:auto}
+.ribbon{position:relative;width:calc(var(--W)*.17);height:calc(var(--W)*.3);color:#2a282e;font-size:calc(var(--W)*.042);font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--W)*.09);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transition:height .35s cubic-bezier(.3,1.4,.5,1)}
+.ribbon::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.3),transparent 28%,transparent 70%,rgba(0,0,0,.16)),linear-gradient(rgba(0,0,0,.28),transparent 12%)}
+.ribbon[data-l=gu]{background:#aebb98} .ribbon[data-l=hi]{background:#a99bb6} .ribbon[data-l=en]{background:#cf9a86}
+.ribbon.on{height:calc(var(--W)*.38)}
+.ribbon span{position:relative}
+.ribbon[data-l=gu] span{font-family:"Anek Gujarati"} .ribbon[data-l=hi] span{font-family:"Anek Devanagari"}
+.cover-open{position:absolute;left:-15%;right:-15%;top:calc(100% + var(--W)*.43);text-align:center;color:#3a2918;font-size:calc(var(--W)*.036);letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+html[lang=gu] .cover-open,html[lang=hi] .cover-open{letter-spacing:.04em;text-transform:none;font-size:calc(var(--W)*.045)}
+.cover-open::before{content:"";display:block;margin:0 auto 8px;width:9px;height:9px;border-left:1.6px solid currentColor;border-top:1.6px solid currentColor;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:0 3px;opacity:.45}50%{translate:0 -3px;opacity:1}}
+
+/* ---------- back faces (the upright page) ---------- */
+.bk{position:absolute;inset:0;padding:6.5% 7% 0;text-align:center}
+.bk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.38),transparent 9%)}
+.night{background:radial-gradient(70% 40% at 50% 84%,rgba(150,172,200,.24),transparent 70%),radial-gradient(90% 55% at 50% 18%,#383644,transparent 75%),linear-gradient(#1d1f28,#29272f 60%,#312d36)}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;right:5%;top:2.6%;width:10%;aspect-ratio:1}
+.invite-pre{color:#c3c8cf;font-size:calc(var(--W)*.04);line-height:1.4;max-width:74%;margin:0 auto}
+.names{font-family:var(--display);color:#eceef1;font-size:calc(var(--W)*.112);line-height:1.02;margin:.18em 0 .1em;font-weight:500;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+html[lang=gu] .names,html[lang=hi] .names{font-size:calc(var(--W)*.1);margin:.1em 0 .05em}
+.names .amp{color:#d8b1a3;font-size:.7em;padding:0 .08em}
+html[lang=en] .names .amp{font-style:italic;font-weight:400}
+.invite-post{color:#c3c8cf;font-size:calc(var(--W)*.04)}
+.dateline{color:#dfe2e7;font-size:calc(var(--W)*.043);letter-spacing:.06em;margin-top:.45em}
+html[lang=en] .dateline{text-transform:uppercase;font-size:calc(var(--W)*.035);letter-spacing:.2em}
+
+.lace-top{position:absolute;left:0;right:0;top:0;height:calc(var(--W)*.055)}
+.kicker{font-size:calc(var(--W)*.033);letter-spacing:.3em;text-transform:uppercase;color:#a9b0b9;margin-top:calc(var(--W)*.03)}
+html[lang=gu] .kicker,html[lang=hi] .kicker{letter-spacing:.04em;text-transform:none;font-size:calc(var(--W)*.042)}
+.ptitle{font-family:var(--display);font-size:calc(var(--W)*.088);line-height:1.08;margin:.1em 0 .08em;color:#eef0f2;font-weight:500;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+html[lang=gu] .ptitle,html[lang=hi] .ptitle{font-size:calc(var(--W)*.07);line-height:1.2}
+.ptitle.long,html[lang=gu] .ptitle.long,html[lang=hi] .ptitle.long{font-size:calc(var(--W)*.056)}
+.psub{font-size:calc(var(--W)*.04);color:#c6cbd2}
+.orn{display:flex;align-items:center;justify-content:center;gap:9px;margin:calc(var(--W)*.022) auto 0;width:44%;color:#8f98a4}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.orn i{width:5px;height:5px;transform:rotate(45deg);border:1px solid currentColor}
+
+/* contents */
+.toc{list-style:none;margin:calc(var(--W)*.045) auto 0;width:90%;text-align:left}
+.toc button{display:flex;align-items:baseline;width:100%;padding:calc(var(--W)*.027) 0;color:#eceef1;font-size:calc(var(--W)*.05);text-align:left}
+.toc .n{font-family:"Fraunces",serif;font-style:italic;color:#9ea6b0;width:1.9em;flex:none;font-size:.86em}
+.toc .dot{width:.4em;height:.4em;transform:rotate(45deg);margin-right:.65em;flex:none;align-self:center;box-shadow:0 0 0 2px rgba(255,255,255,.07)}
+.toc .t{line-height:1.15}
+.toc .lead{flex:1;min-width:1em;border-bottom:1px dotted rgba(220,224,230,.38);margin:0 .55em;transform:translateY(-.28em)}
+.toc .d{color:#b4bac3;font-size:.78em;white-space:nowrap}
+.toc .sep{height:1px;background:rgba(220,224,230,.16);margin:calc(var(--W)*.016) 0}
+
+/* function card inside the gate */
+.card{position:absolute;left:15.5%;right:15.5%;top:34.5%;bottom:4.5%;background:var(--noise),linear-gradient(#f8f2e6,#ede3cf);background-blend-mode:multiply;border-radius:1px;
+  box-shadow:inset 0 0 0 4px #f6efe2,inset 0 0 0 5px var(--c-d,#999),inset 0 0 0 7.5px #f6efe2,inset 0 0 0 8.1px #aeb3ba,0 2px 6px rgba(0,0,0,.22);
+  padding:8% 8% 6%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;pointer-events:auto;color:#2a282e}
+.card .time{font-family:"Fraunces",serif;font-weight:500;font-size:calc(var(--W)*.066);line-height:1.08;letter-spacing:-.01em}
+html[lang=gu] .card .time,html[lang=hi] .card .time{font-family:var(--body);font-weight:600;font-size:calc(var(--W)*.054)}
+.card .time.long{font-size:calc(var(--W)*.043);line-height:1.22}
+.card.long{padding:5% 7% 4%}.card.long .rule{display:none}.card.long .dress,.card.long .venue{font-size:calc(var(--W)*.034);line-height:1.22}.card.long .sw i{height:calc(var(--W)*.04)}
+.card .venue{font-size:calc(var(--W)*.037);line-height:1.28;color:#4a4650}
+.btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1.15em .5em;border-radius:99px;background:var(--c-d,#2d2b31);color:#f6f1e7;font-size:calc(var(--W)*.035);font-weight:600;text-decoration:none;letter-spacing:.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.25)}
+.btn svg{width:1.05em;height:1.05em}
+.rule{width:56%;border:0;border-top:1px solid #d3c7ad}
+.dress-l{font-size:calc(var(--W)*.028);letter-spacing:.24em;text-transform:uppercase;color:#77727c}
+.dress-l::before,.dress-l::after{content:"";display:inline-block;width:4px;height:4px;transform:rotate(45deg);background:var(--c-d);margin:0 .7em;vertical-align:.2em}
+html[lang=gu] .dress-l,html[lang=hi] .dress-l{letter-spacing:.03em;text-transform:none;font-size:calc(var(--W)*.036)}
+.dress{font-size:calc(var(--W)*.036);line-height:1.28}
+.sw{display:flex;gap:7px;justify-content:center}
+.sw i{width:calc(var(--W)*.075);height:calc(var(--W)*.048);display:block;
+  clip-path:polygon(0 8%,8% 0,16% 8%,25% 0,33% 8%,41% 0,50% 8%,58% 0,66% 8%,75% 0,83% 8%,91% 0,100% 8%,100% 92%,91% 100%,83% 92%,75% 100%,66% 92%,58% 100%,50% 92%,41% 100%,33% 92%,25% 100%,16% 92%,8% 100%,0 92%);
+  background-image:linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.12))}
+.note{font-size:calc(var(--W)*.033);color:#77727c;font-style:italic;line-height:1.2}
+html[lang=gu] .note,html[lang=hi] .note{font-style:normal}
+
+/* ask the family */
+.people{margin:calc(var(--W)*.045) auto 0;width:94%;display:grid;gap:calc(var(--W)*.024)}
+.person{display:flex;align-items:center;gap:calc(var(--W)*.028);padding:calc(var(--W)*.03) calc(var(--W)*.035);text-align:left;color:#2a282e;
+  background:var(--noise),linear-gradient(#f8f2e6,#ece2cd);background-blend-mode:multiply;border-radius:1px;box-shadow:inset 0 0 0 3px #f7f0e3,inset 0 0 0 3.6px #aeb3ba,0 4px 10px rgba(0,0,0,.35)}
+.person .who{flex:1;line-height:1.15}
+.person .who b{display:block;font-family:var(--display);font-weight:500;font-size:calc(var(--W)*.05)}
+.person .who span{font-size:calc(var(--W)*.034);color:#6b6670;letter-spacing:.02em}
+.chip{display:grid;place-items:center;width:calc(var(--W)*.098);height:calc(var(--W)*.098);border-radius:50%;color:#2d2b31;box-shadow:inset 0 0 0 1.5px currentColor}
+.chip.wa{color:#5d6b4c}
+.chip svg{width:44%;height:44%}
+.pockets-hint{margin-top:calc(var(--W)*.045);font-size:calc(var(--W)*.036);color:#b4bac3;font-style:italic}
+html[lang=gu] .pockets-hint,html[lang=hi] .pockets-hint{font-style:normal}
+.pockets{display:flex;justify-content:center;gap:4%;height:100%;align-items:flex-end}
+.pocket{position:relative;width:21%;height:100%;pointer-events:auto}
+.pocket .slip{position:absolute;left:12%;right:12%;top:0;height:60%;background:linear-gradient(#fbf7ee,#efe6d3);box-shadow:0 0 0 1px rgba(0,0,0,.08);display:flex;align-items:flex-start;justify-content:center;padding-top:9%;font-family:var(--display);font-size:calc(var(--W)*.036);color:#2a282e;transition:transform .3s}
+.pocket .pk{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:1px 1px 3px 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.3)}
+.pocket .pk::before{content:"";position:absolute;left:0;right:0;top:0;height:24%;background:rgba(0,0,0,.1);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.pocket .pk::after{content:"";position:absolute;inset:32% 12% 12%;border:1px dashed rgba(255,255,255,.55);border-radius:1px}
+.pocket:active .slip{transform:translateY(-10%)}
+
+/* bookplate */
+.plate-wrap{margin:calc(var(--W)*.05) auto 0;width:88%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.plate{padding:calc(var(--W)*.05) calc(var(--W)*.045);background:linear-gradient(160deg,#b9adc6,#9283a6);
+  -webkit-mask:radial-gradient(circle at 50% 0,transparent 4.5px,#000 5px) top/13px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 4.5px,#000 5px) bottom/13px 51% repeat-x;
+  mask:radial-gradient(circle at 50% 0,transparent 4.5px,#000 5px) top/13px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 4.5px,#000 5px) bottom/13px 51% repeat-x}
+.plate-in{background:var(--noise),linear-gradient(#f8f2e6,#ede3cf);background-blend-mode:multiply;padding:calc(var(--W)*.045) calc(var(--W)*.04) calc(var(--W)*.05);box-shadow:inset 0 0 0 4px #f8f2e6,inset 0 0 0 4.6px #9283a6;color:#2a282e}
+.plate .emb{display:block;width:15%;margin:0 auto calc(var(--W)*.012)}
+.exlib{font-family:"Fraunces",serif;font-style:italic;font-size:calc(var(--W)*.056);color:#6c5d82}
+.plate .belongs{font-size:calc(var(--W)*.033);color:#77727c;margin-top:.2em;letter-spacing:.02em}
+.plate .fam{font-family:var(--display);font-size:calc(var(--W)*.064);line-height:1.12;margin:.15em 0 .2em}
+.plate .orn{color:#9283a6;width:50%;margin:calc(var(--W)*.02) auto calc(var(--W)*.008)}
+.plate h4{font-size:calc(var(--W)*.027);letter-spacing:.26em;text-transform:uppercase;color:#6c5d82;font-weight:600;margin-top:.55em}
+html[lang=gu] .plate h4,html[lang=hi] .plate h4{letter-spacing:.03em;text-transform:none;font-size:calc(var(--W)*.036)}
+.plate p{font-size:calc(var(--W)*.035);line-height:1.32}
+.photo{position:relative;width:100%;height:100%;background:linear-gradient(#fdfaf3,#f1ead9);padding:7% 7% 19%;box-shadow:0 8px 16px rgba(0,0,0,.32);pointer-events:auto;transform:rotate(-3deg)}
+.photo img,.photo .ph{display:block;width:100%;height:100%;object-fit:cover;background:var(--sky)}
+.photo .ph{display:grid;place-items:center}
+.photo .corner{position:absolute;width:19%;aspect-ratio:1;background:linear-gradient(135deg,#e6e8ec,#8f959e);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.photo .c1{left:3.5%;top:3.5%;clip-path:polygon(0 0,100% 0,0 100%)}
+.photo .c2{right:3.5%;top:3.5%;clip-path:polygon(0 0,100% 0,100% 100%)}
+.photo .c3{left:3.5%;bottom:14%;clip-path:polygon(0 0,100% 100%,0 100%)}
+.photo .c4{right:3.5%;bottom:14%;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.photo .cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-family:"Fraunces",serif;font-style:italic;font-size:calc(var(--W)*.04);color:#5c5762}
+
+/* ---------- fixed UI ---------- */
+.ui{position:fixed;z-index:10;pointer-events:none;opacity:0;transition:opacity .5s}
+.opened .ui{opacity:1}
+.ui *{pointer-events:auto}
+.top{left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 14px 0}
+.count{font-family:"Fraunces",serif;font-style:italic;font-size:15px;color:#2e2014;opacity:.85;padding-top:6px}
+.mini{display:flex;gap:6px;margin-top:-10px}
+.mini button{width:34px;height:46px;font-size:13px;font-weight:600;color:var(--char);display:flex;align-items:flex-end;justify-content:center;padding-bottom:11px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:height .3s;box-shadow:inset 0 6px 6px -4px rgba(0,0,0,.3)}
+.mini button.on{height:58px}
+.mini [data-l=gu]{background:#aebb98;font-family:"Anek Gujarati"} .mini [data-l=hi]{background:#a99bb6;font-family:"Anek Devanagari"} .mini [data-l=en]{background:#cf9a86}
+.bottom{left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:22px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(60,38,18,.45))}
+.nav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#faf5ea,#ebe1cc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 3px 8px rgba(40,24,10,.35);color:var(--char)}
+.nav svg{width:20px;height:20px}
+.nav:disabled{opacity:.3}
+.hint{flex:1;text-align:center;font-size:12.5px;color:#fbf3e4;letter-spacing:.04em;padding:0 8px;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.again{display:none;padding:.6em 1.3em;border-radius:99px;background:linear-gradient(#faf5ea,#ebe1cc);color:var(--char);font-weight:600;font-size:14px;box-shadow:0 2px 6px rgba(60,40,20,.3)}
+.last .again{display:inline-block} .last .hint{display:none}
+
+/* note overlay */
+.note-ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(40,28,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;padding:24px}
+.note-ov.show{opacity:1;pointer-events:auto}
+.slipcard{width:min(86vw,340px);background:var(--noise),var(--ivory);background-blend-mode:multiply;padding:26px 22px 20px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(30px) rotate(-1.5deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1);text-align:center;
+  background-image:var(--noise),repeating-linear-gradient(transparent 0 27px,rgba(110,150,190,.25) 27px 28px);background-position:0 0,0 10px}
+.note-ov.show .slipcard{transform:translateY(0) rotate(-1.5deg)}
+.slipcard h3{font-family:var(--display);font-size:22px;font-weight:500;margin-bottom:10px}
+.slipcard p{font-size:16px;line-height:28px}
+.slipcard button{margin-top:14px;font-size:14px;color:var(--mute);text-decoration:underline}
+
+.og .ui{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.curl{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="scene" id="scene"><div class="book" id="book"></div></div>
+</div>
+
+<div class="ui top"><div class="count" id="count" aria-live="polite"></div><div class="mini" id="mini"></div></div>
+<div class="ui bottom" id="bottom">
+  <button class="nav" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6" transform="rotate(180 12 12)"/></svg></button>
+  <div class="hint" id="hint"></div>
+  <button class="again" id="again"></button>
+  <button class="nav" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+</div>
+<div class="note-ov" id="noteOv" role="dialog" aria-modal="true"><div class="slipcard"><h3 id="noteQ"></h3><p id="noteA"></p><button id="noteClose"></button></div></div>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK FOR EACH COUPLE. Every text exists in en / gu / hi.
+   ===================================================================== */
+const DATA = {
+  initials: "K & D",
+  names: { en:["Kavya","Dhruv"], gu:["કાવ્યા","ધ્રુવ"], hi:["काव्या","ध्रुव"] },
+  photo: "images/couple.jpg",
+  functions: [
+    { color:"pista", motif:"mandvo", map:"Alkapuri, Vadodara", swatches:["#cfe3b5","#f4d3bf","#f7f0e1"],
+      en:{name:"Mandvo Muhurat", day:"Thursday, 4 March 2027", short:"4 March", time:"9:30 AM", venue:"Mehta Niwas, Alkapuri, Vadodara", dress:"Traditional wear in soft pastels", note:"Gujarati lunch after the puja"},
+      gu:{name:"મંડપ મુહૂર્ત", day:"ગુરુવાર, ૪ માર્ચ ૨૦૨૭", short:"૪ માર્ચ", time:"સવારે ૯:૩૦", venue:"મહેતા નિવાસ, અલકાપુરી, વડોદરા", dress:"પરંપરાગત પહેરવેશ, હળવા પેસ્ટલ રંગો", note:"પૂજા પછી ગુજરાતી ભોજન"},
+      hi:{name:"मंडप मुहूर्त", day:"गुरुवार, 4 मार्च 2027", short:"4 मार्च", time:"सुबह 9:30", venue:"मेहता निवास, अलकापुरी, वडोदरा", dress:"पारंपरिक पहनावा, हल्के पेस्टल रंग", note:"पूजा के बाद गुजराती भोजन"} },
+    { color:"coral", motif:"pithi", map:"Alkapuri, Vadodara", swatches:["#f2c230","#fbf7ec"],
+      en:{name:"Pithi", day:"Thursday, 4 March 2027", short:"4 March", time:"4:00 PM", venue:"Mehta Niwas garden, Alkapuri", dress:"Yellow & white — clothes you don't mind getting haldi on", note:"Chaas and snacks in the garden"},
+      gu:{name:"પીઠી", day:"ગુરુવાર, ૪ માર્ચ ૨૦૨૭", short:"૪ માર્ચ", time:"બપોરે ૪:૦૦", venue:"મહેતા નિવાસનો બગીચો, અલકાપુરી", dress:"પીળો અને સફેદ — એવાં કપડાં જેના પર હળદર લાગે તો ચાલે", note:"બગીચામાં છાશ અને નાસ્તો"},
+      hi:{name:"पीठी", day:"गुरुवार, 4 मार्च 2027", short:"4 मार्च", time:"दोपहर 4:00", venue:"मेहता निवास का बगीचा, अलकापुरी", dress:"पीला और सफ़ेद — ऐसे कपड़े जिन पर हल्दी लगे तो चलेगा", note:"बगीचे में छाछ और नाश्ता"} },
+    { color:"lilac", motif:"garba", map:"Gotri Road, Vadodara", swatches:["#d6336c","#1f9e6e","#f08a24"],
+      en:{name:"Garba Raas", day:"Thursday, 4 March 2027", short:"4 March", time:"8:30 PM", venue:"Sharad Party Plot, Gotri Road, Vadodara", dress:"Chaniya choli & kediyu — mirror work very welcome", note:"Dinner from 8 PM · dandiya sticks on us"},
+      gu:{name:"ગરબા રાસ", day:"ગુરુવાર, ૪ માર્ચ ૨૦૨૭", short:"૪ માર્ચ", time:"રાત્રે ૮:૩૦", venue:"શરદ પાર્ટી પ્લોટ, ગોત્રી રોડ, વડોદરા", dress:"ચણિયાચોળી અને કેડિયું — આભલા ભરત હોય તો ઉત્તમ", note:"રાત્રે ૮ વાગ્યાથી ભોજન · દાંડિયા અમારા તરફથી"},
+      hi:{name:"गरबा रास", day:"गुरुवार, 4 मार्च 2027", short:"4 मार्च", time:"रात 8:30", venue:"शरद पार्टी प्लॉट, गोत्री रोड, वडोदरा", dress:"चनिया चोली और केडियू — शीशे की कढ़ाई हो तो और भी अच्छा", note:"रात 8 बजे से भोजन · डांडिया हमारी ओर से"} },
+    { color:"sky", motif:"hast", map:"Old Padra Road, Vadodara", swatches:["#b3202a","#7a1530","#d9a441"],
+      en:{name:"Jaan & Hast Melap", day:"Friday, 5 March 2027", short:"5 March", time:"Jaan 10:00 AM · Hast Melap 11:30 AM", venue:"The Banyan Courtyard, Old Padra Road, Vadodara", dress:"Festive traditional — sarees, sherwani, bandhgala, safa", note:"Lunch after the pheras", long:true},
+      gu:{name:"જાન આગમન અને હસ્તમેળાપ", day:"શુક્રવાર, ૫ માર્ચ ૨૦૨૭", short:"૫ માર્ચ", time:"જાન સવારે ૧૦:૦૦ · હસ્તમેળાપ ૧૧:૩૦", venue:"ધ બનિયન કોર્ટયાર્ડ, જૂનો પાદરા રોડ, વડોદરા", dress:"ઉત્સવી પરંપરાગત — સાડી, શેરવાની, બંધગળા, સાફો", note:"ફેરા પછી ભોજન", long:true},
+      hi:{name:"बारात आगमन एवं हस्तमिलाप", day:"शुक्रवार, 5 मार्च 2027", short:"5 मार्च", time:"बारात सुबह 10:00 · हस्तमिलाप 11:30", venue:"द बनियन कोर्टयार्ड, पुराना पादरा रोड, वडोदरा", dress:"उत्सवी पारंपरिक — साड़ी, शेरवानी, बंदगला, साफ़ा", note:"फेरों के बाद भोजन", long:true} },
+    { color:"char", motif:"reception", map:"Sevasi, Vadodara", swatches:["#1f2a48","#c9ccd1","#1b1b1d"],
+      en:{name:"Reception", day:"Saturday, 6 March 2027", short:"6 March", time:"7:30 PM", venue:"Lakeview Lawns, Sevasi, Vadodara", dress:"Evening formal or Indo-western", note:"Dinner from 8 PM"},
+      gu:{name:"રિસેપ્શન", day:"શનિવાર, ૬ માર્ચ ૨૦૨૭", short:"૬ માર્ચ", time:"સાંજે ૭:૩૦", venue:"લેકવ્યૂ લૉન્સ, સેવાસી, વડોદરા", dress:"સાંજનો ફોર્મલ અથવા ઇન્ડો-વેસ્ટર્ન", note:"રાત્રે ૮ વાગ્યાથી ભોજન"},
+      hi:{name:"स्वागत समारोह", day:"शनिवार, 6 मार्च 2027", short:"6 मार्च", time:"शाम 7:30", venue:"लेकव्यू लॉन्स, सेवासी, वडोदरा", dress:"शाम का फ़ॉर्मल या इंडो-वेस्टर्न", note:"रात 8 बजे से भोजन"} }
+  ],
+  people: [
+    { phone:"+919000000001", en:["Jay Mehta","Dhruv's cousin"], gu:["જય મહેતા","ધ્રુવનો પિતરાઈ ભાઈ"], hi:["जय मेहता","ध्रुव के चचेरे भाई"] },
+    { phone:"+919000000002", en:["Riya Desai","Kavya's sister"], gu:["રિયા દેસાઈ","કાવ્યાની બહેન"], hi:["रिया देसाई","काव्या की बहन"] },
+    { phone:"+919000000003", en:["Hiren Patel","Travel & stay"], gu:["હિરેન પટેલ","આવવા-રહેવાની વ્યવસ્થા"], hi:["हिरेन पटेल","आने-ठहरने की व्यवस्था"] }
+  ],
+  faq: [
+    { color:"pista", en:["Kids","Are kids welcome?","Of course! The little ones are the best part of the Garba."], gu:["બાળકો","બાળકો આવી શકે?","ચોક્કસ! ગરબાની સાચી રોનક તો બાળકો જ છે."], hi:["बच्चे","क्या बच्चे आ सकते हैं?","बिल्कुल! गरबा की असली रौनक तो बच्चे ही हैं।"] },
+    { color:"lilac", en:["Gifts","Gifts?","Your blessings are the gift. Please, no boxed gifts."], gu:["ભેટ","ભેટ?","આપના આશીર્વાદ એ જ અમારી ભેટ. કૃપા કરી બૉક્સવાળી ભેટ ન લાવશો."], hi:["उपहार","उपहार?","आपका आशीर्वाद ही हमारा उपहार है। कृपया डिब्बे वाले उपहार न लाएँ।"] },
+    { color:"coral", en:["Live","Watching from far away?","The Hast Melap will be streamed live. The link comes on WhatsApp on the morning of 5 March."], gu:["લાઇવ","દૂરથી જોવું છે?","હસ્તમેળાપ લાઇવ બતાવીશું. લિંક ૫ માર્ચની સવારે વૉટ્સએપ પર આવશે."], hi:["लाइव","दूर से देखना है?","हस्तमिलाप का लाइव प्रसारण होगा। लिंक 5 मार्च की सुबह व्हाट्सऐप पर आएगा।"] },
+    { color:"sky", en:["Travel","Travel & stay","Vadodara station and the airport are about 20 minutes from every venue. Rooms are held nearby — call Hiren. Valet parking at the party plot and the lawns."], gu:["મુસાફરી","આવવું-રહેવું","વડોદરા સ્ટેશન અને એરપોર્ટ દરેક સ્થળથી આશરે ૨૦ મિનિટ દૂર છે. નજીકમાં રૂમ રાખ્યા છે — હિરેનભાઈને ફોન કરો. પાર્ટી પ્લોટ અને લૉન્સ પર વૅલે પાર્કિંગ છે."], hi:["यात्रा","आना-ठहरना","वडोदरा स्टेशन और हवाई अड्डा हर स्थल से लगभग 20 मिनट दूर हैं। पास में कमरे रखे गए हैं — हिरेन जी को कॉल करें। पार्टी प्लॉट और लॉन्स पर वैले पार्किंग है।"] }
+  ],
+  family: {
+    en:{ fam:"The Mehta & Desai families", blessings:["Smt. Kanchan & Shri Ramniklal Mehta","Smt. Savita & Shri Jayantilal Desai"], love:["Smt. Hetal & Shri Paresh Mehta","Smt. Rupal & Shri Nilesh Desai"] },
+    gu:{ fam:"મહેતા અને દેસાઈ પરિવાર", blessings:["શ્રીમતી કંચનબેન અને શ્રી રમણિકલાલ મહેતા","શ્રીમતી સવિતાબેન અને શ્રી જયંતિલાલ દેસાઈ"], love:["શ્રીમતી હેતલબેન અને શ્રી પરેશભાઈ મહેતા","શ્રીમતી રૂપલબેન અને શ્રી નિલેશભાઈ દેસાઈ"] },
+    hi:{ fam:"मेहता एवं देसाई परिवार", blessings:["श्रीमती कंचन एवं श्री रमणिकलाल मेहता","श्रीमती सविता एवं श्री जयंतिलाल देसाई"], love:["श्रीमती हेतल एवं श्री परेश मेहता","श्रीमती रूपल एवं श्री निलेश देसाई"] }
+  }
+};
+const T = {
+  en:{ open:"Turn the cover", story:"a story in five chapters", pre:"The Mehta & Desai families invite you to the wedding of", post:"", dateline:"4 – 6 March 2027 · Vadodara",
+       chapter:"Chapter", contents:"Chapters", contentsSub:"Tap a chapter to go straight to it", prologue:"Prologue", ask:"Ask the family", askSub:"Anything at all — call or WhatsApp us",
+       pockets:"Tap a pocket for quick answers", directions:"Directions", dress:"Dress code", call:"Call", wa:"WhatsApp", belongs:"This story belongs to",
+       blessings:"Blessings", love:"With love", again:"Read again", swipe:"Swipe up to turn the page", page:"Page", of:"of", close:"Close", end:"The end · and a beginning",
+       wamsg:"Jay Shree Krishna! I have a question about Kavya & Dhruv's wedding: ", prev:"Previous page", next:"Next page" },
+  gu:{ open:"પુસ્તક ખોલો", story:"પાંચ પ્રકરણની એક વાર્તા", pre:"મહેતા અને દેસાઈ પરિવાર તરફથી સપ્રેમ આમંત્રણ", post:"ના શુભ લગ્ન પ્રસંગે", dateline:"૪ – ૬ માર્ચ ૨૦૨૭ · વડોદરા",
+       chapter:"પ્રકરણ", contents:"અનુક્રમણિકા", contentsSub:"પ્રકરણ પર ટેપ કરો, સીધા ત્યાં પહોંચો", prologue:"પ્રસ્તાવના", ask:"પરિવારને પૂછો", askSub:"કંઈ પણ પૂછવું હોય તો ફોન કે વૉટ્સએપ કરો",
+       pockets:"ઝટ જવાબ માટે ખિસ્સા પર ટેપ કરો", directions:"રસ્તો જુઓ", dress:"પહેરવેશ", call:"ફોન", wa:"વૉટ્સએપ", belongs:"આ વાર્તાના લેખક",
+       blessings:"આશીર્વાદ", love:"સ્નેહાધીન", again:"ફરી વાંચો", swipe:"પાનું ફેરવવા ઉપર સરકાવો", page:"પાનું", of:"/", close:"બંધ કરો", end:"સમાપ્ત · અને એક શરૂઆત",
+       wamsg:"જય શ્રી કૃષ્ણ! કાવ્યા અને ધ્રુવના લગ્ન વિશે એક પ્રશ્ન છે: ", prev:"પાછળનું પાનું", next:"આગળનું પાનું" },
+  hi:{ open:"किताब खोलिए", story:"पाँच अध्यायों की एक कहानी", pre:"मेहता एवं देसाई परिवार की ओर से सादर आमंत्रण", post:"के शुभ विवाह में", dateline:"4 – 6 मार्च 2027 · वडोदरा",
+       chapter:"अध्याय", contents:"अनुक्रमणिका", contentsSub:"किसी अध्याय पर टैप करें, सीधे वहीं पहुँचें", prologue:"प्रस्तावना", ask:"परिवार से पूछें", askSub:"कुछ भी पूछना हो तो कॉल या व्हाट्सऐप करें",
+       pockets:"झटपट जवाब के लिए जेब पर टैप करें", directions:"रास्ता देखें", dress:"पहनावा", call:"कॉल", wa:"व्हाट्सऐप", belongs:"इस कहानी के लेखक",
+       blessings:"आशीर्वाद", love:"विनीत", again:"फिर से पढ़ें", swipe:"पन्ना पलटने के लिए ऊपर सरकाएँ", page:"पन्ना", of:"/", close:"बंद करें", end:"समाप्त · और एक शुरुआत",
+       wamsg:"जय श्री कृष्ण! काव्या और ध्रुव की शादी के बारे में एक सवाल है: ", prev:"पिछला पन्ना", next:"अगला पन्ना" }
+};
+/* ===================================================================== */
+
+const COL = { pista:["#aebb98","#7d8c68"], coral:["#cf9a86","#a26e5c"], lilac:["#a99bb6","#7b6c8c"], sky:["#9fb6c8","#6e8799"], char:["#55525c","#2f2d33"], ivory:["#efe6d3","#cbbda2"] };
+/* deep page colours behind each chapter (top, bottom) */
+const BACK = { pista:["#3b4536","#242b21"], coral:["#4f3730","#30221d"], lilac:["#3b3346","#241f2c"], sky:["#2e3c49","#1c252f"], char:["#2c2a31","#18171b"] };
+const shade=(hex,a)=>{ const n=parseInt(hex.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; const t=a<0?0:255,k=Math.abs(a);
+  r=Math.round(r+(t-r)*k); g=Math.round(g+(t-g)*k); b=Math.round(b+(t-b)*k); return "#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); };
+const JAALI=`url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"><path d="M15 5 L20 15 L15 25 L10 15Z" fill="none" stroke="#fff" stroke-opacity=".06"/><g fill="#fff" fill-opacity=".07"><circle cx="0" cy="0" r="1.4"/><circle cx="30" cy="0" r="1.4"/><circle cx="0" cy="30" r="1.4"/><circle cx="30" cy="30" r="1.4"/></g></svg>')}')`;
+const deepBg=k=>{ const [a,b]=BACK[k]; return `background:${JAALI},radial-gradient(80% 42% at 50% 90%,${shade(a,.14)},transparent 72%),radial-gradient(90% 50% at 50% 12%,${shade(a,.08)},transparent 75%),linear-gradient(${a},${b})`; };
+const GU_DIG = "૦૧૨૩૪૫૬૭૮૯";
+const gd = (s,l) => l==="gu" ? String(s).replace(/\d/g,d=>GU_DIG[d]) : String(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- tiny SVG path helpers ---------- */
+const R=(x,y,w,h)=>`M${x},${y}h${w}v${h}h${-w}Z`;
+const D=(cx,cy,rx,ry)=>`M${cx},${cy-ry}L${cx+rx},${cy}L${cx},${cy+ry}L${cx-rx},${cy}Z`;
+const C=(cx,cy,r)=>`M${cx-r},${cy}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+const E=(cx,cy,rx,ry)=>`M${cx-rx},${cy}a${rx},${ry} 0 1,0 ${2*rx},0a${rx},${ry} 0 1,0 ${-2*rx},0Z`;
+const H=(x,y,w,h)=>`M${x},${y+5}L${x+5},${y}H${x+w-5}L${x+w},${y+5}V${y+h}H${x}Z`;
+const P=(d,extra="")=>`<path fill-rule="evenodd" d="${d}" ${extra}/>`;
+/* a cut-paper sheet: a darker copy offset behind = paper thickness */
+let GID=0;
+const sheet=(vb,inner,c,cd)=>{ const id="pg"+(GID++);
+  return `<svg class="cut" viewBox="${vb}" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${shade(c,.2)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.2)}"/></linearGradient></defs>`+
+    `<g fill="${cd}" transform="translate(1.4,1.8)">${inner}</g><g fill="url(#${id})" stroke="rgba(255,255,255,.3)" stroke-width=".6">${inner}</g></svg>`; };
+
+/* stepwell (vav) gate: straight frame, stepped corbelled crown, carved brackets. viewBox 300x360 */
+function gate(){
+  let o="", d;
+  for(const x of [10,264]){ d=R(x,118,26,216); for(let y=140;y<=318;y+=20) d+=D(x+13,y,5,7); o+=P(d); }
+  o+=P(R(4,110,38,10)+R(258,110,38,10));
+  o+=P(R(2,334,42,26)+R(256,334,42,26)+R(36,352,228,8));
+  d=R(0,90,300,22); for(let x=20;x<=274;x+=14) d+=R(x,98,6,6); o+=P(d);
+  o+=P("M36,120 C48,120 60,116 66,112 L80,112 C64,120 50,134 36,158 Z"+C(50,124,2.4));
+  o+=P("M264,120 C252,120 240,116 234,112 L220,112 C236,120 250,134 264,158 Z"+C(250,124,2.4));
+  d=R(18,68,264,22); for(let x=32;x<=268;x+=16) d+=D(x,79,4,6); o+=P(d);
+  d=R(52,48,196,20); for(let x=66;x<=236;x+=14) d+=R(x-2.5,54,5,8); o+=P(d);
+  d=R(88,30,124,18); for(let x=100;x<=201;x+=12.5) d+=D(x,39,3,5); o+=P(d);
+  o+=P(E(150,24,24,8)+R(148.5,0,3,18)); o+=P("M151.5,2 L170,7 L151.5,12Z");
+  return o;
+}
+/* stepwell galleries: three stepped storeys of pillared openings. viewBox 400x200 */
+function wall(){
+  let o="", d;
+  const row=(x0,w0,n,y,h)=>{let s="";const w=22,g=(w0-n*w)/(n+1);for(let i=0;i<n;i++)s+=H(x0+g+i*(w+g),y,w,h);return s;};
+  d=R(0,112,400,88)+row(0,400,12,122,30)+row(0,400,12,162,32); o+=P(d);
+  d=R(36,68,328,46)+row(36,328,9,76,30); o+=P(d);
+  d=R(104,30,192,40)+row(104,192,5,38,26); o+=P(d);
+  o+=P(R(-3,107,406,6)+R(31,63,338,6)+R(99,25,202,6));
+  for(let x=10;x<400;x+=24) o+=P(D(x,104,3,3));
+  return o;
+}
+/* Solanki-style temple spires with lace bands. viewBox 400x300 */
+function spire(cx,w,top){
+  const hw=w/2, yc=top+(300-top)*.58;
+  let d=`M${cx-hw},300 L${cx-hw},${yc} C${cx-hw},${top+(yc-top)*.35} ${cx-hw*.45},${top+8} ${cx},${top} C${cx+hw*.45},${top+8} ${cx+hw},${top+(yc-top)*.35} ${cx+hw},${yc} L${cx+hw},300Z`;
+  for(let y=top+22;y<292;y+=14){
+    const t=y>=yc?1:Math.sqrt((y-top)/(yc-top)); const n=Math.floor((hw*t-7)*2/10);
+    if(n<1) continue; for(let k=0;k<n;k++) d+=D(cx-(n-1)*5+k*10,y,3,4.5);
+  }
+  return P(d)+P(E(cx,top-2,hw*.42,Math.max(3,hw*.12)));
+}
+function spires(){
+  return spire(58,66,150)+spire(342,66,150)+spire(126,82,100)+spire(274,82,100)+spire(200,112,44)+P(R(199,6,2.4,34))+P("M201.4,7 L219,12 L201.4,17Z");
+}
+function elephant(acc){
+  const body="M34,62 C34,38 64,26 100,28 C126,29 144,26 158,34 C174,42 180,58 178,76 C177,92 182,106 191,111 C196,114 194,122 187,121 C175,119 167,107 165,92 L163,84 C160,94 156,101 152,104 L152,136 L138,136 L136,110 C120,112 104,112 90,110 L88,136 L74,136 L72,106 C64,104 58,102 54,99 L54,136 L40,136 L38,97 C33,91 31,84 31,76 C26,80 23,88 24,96 L20,96 C18,84 23,72 34,62 Z"+C(160,52,2.2);
+  let jh="M66,30 L124,29 L126,78 C104,90 84,90 64,78 Z"; for(let x=74;x<=118;x+=11) jh+=D(x,50,3.5,5); for(let x=79;x<=114;x+=11) jh+=C(x,68,2);
+  return P(body)+`<g fill="${acc}">${P(jh)}</g>`+P("M132,40 C118,44 116,70 128,82 C138,90 150,82 150,66 C150,52 144,40 132,40Z"+D(134,62,3,5),'opacity=".82"')+`<g fill="#f7f0e1">${P("M168,84 C172,93 179,97 186,95 C180,93 175,89 173,82Z")}</g>`;
+}
+function parrot(acc){
+  return P("M0,114 C30,108 80,112 120,106 L120,110 C80,116 30,112 0,118Z",'fill="#2d2b31"')+P(E(104,102,9,4),'fill="#2d2b31"')+
+    P("M57,44 C50,66 54,92 68,108 L62,166 L70,166 L79,110 C92,96 94,68 86,48 C82,38 62,36 57,44 Z")+P(C(68,34,17)+C(62,30,2))+
+    P("M72,58 C86,62 90,84 80,104 C74,92 70,74 72,58Z",'opacity=".75"')+
+    `<g fill="${acc}">${P("M53,30 C43,30 40,40 44,48 C46,43 50,41 55,41 Z")}</g>`+P("M54,46 C62,52 78,52 86,46 L86,49.5 C78,56 62,56 54,49.5Z",'fill="#2d2b31"');
+}
+function leaf(x,y,ang,L,W){
+  let d=`M0,0 C${L*.25},${-W} ${L*.75},${-W} ${L},0 C${L*.75},${W*.8} ${L*.25},${W*.8} 0,0Z M${L*.1},-.8 L${L*.88},-.3 L${L*.88},.3 L${L*.1},.8Z`;
+  for(let k=1;k<=4;k++){const xk=L*(.17*k); d+=`M${xk},${-W*.12} L${xk+L*.07},${-W*.7} L${xk+L*.085},${-W*.68} L${xk+1.5},${-W*.12}Z`;}
+  return `<path fill-rule="evenodd" transform="translate(${x},${y}) rotate(${ang})" d="${d}"/>`;
+}
+function banana(){ // viewBox 130x260
+  let t="M56,260 C58,200 60,140 62,96 L72,96 C72,140 74,200 78,260Z"; for(let y=120;y<250;y+=26) t+=`M${62+((y-96)/164)*-4},${y} h10 v2.2 h-10Z`;
+  return P(t)+leaf(66,100,-150,70,17)+leaf(66,96,-112,74,16)+leaf(67,96,-68,74,16)+leaf(67,100,-30,70,17)+leaf(64,130,-172,58,13)+leaf(70,130,-8,58,13);
+}
+function bush(x,w,h){ let d=`M${x},260 C${x},${260-h} ${x+w*.2},${260-h*1.2} ${x+w*.5},${260-h*1.15} C${x+w*.8},${260-h*1.2} ${x+w},${260-h} ${x+w},260Z`; for(let i=1;i<4;i++) d+=C(x+w*i/4,260-h*.5,2.2); return P(d); }
+function couple(){ // drawn in gate coordinates, inside the opening
+  const g=`<g transform="translate(78,176) scale(.98)">`+
+   P("M22,18 C22,6 44,4 46,16 L48,22 L20,24 Z M20,20 L8,36 L18,31 Z")+P(C(34,30,10))+
+   P("M24,40 L44,40 C50,44 54,60 54,80 L56,112 L12,112 L14,80 C14,60 18,44 24,40 Z")+
+   P("M48,48 C58,58 66,64 74,66 L74,72 C62,72 52,66 46,58 Z")+P("M18,112 L26,112 L27,158 L19,158 Z M38,112 L46,112 L47,158 L39,158 Z")+
+   P(C(110,30,10))+P(C(121,25,5.5))+P("M100,22 C110,12 124,18 127,34 C131,60 137,80 142,98 L121,70 Z")+
+   P("M100,40 L120,40 L118,62 L102,62 Z")+P("M100,60 L120,60 C128,90 140,130 148,158 L72,158 C80,130 92,90 100,60 Z")+
+   P("M103,46 C95,56 87,64 78,68 L78,74 C90,72 99,64 107,56 Z")+`</g>`;
+  const kite=`<path d="M154,246 C170,210 190,180 212,150" fill="none" stroke="#2d2b31" stroke-width="1.1"/>`+P("M212,128 L226,148 L212,170 L198,148Z",'fill="#d8b1a3"')+P("M212,128 L212,170 M198,148 L226,148",'fill="none" stroke="#a26e5c" stroke-width="1"')+`<path d="M212,170 q-6,8 0,14 q6,6 0,13" fill="none" stroke="#2d2b31" stroke-width="1"/>`;
+  return `<g fill="#2d2b31">${g}</g>`+kite;
+}
+/* small motifs for the corners of each chapter. each in a 110x110 box */
+const MOTIF = {
+  mandvo:[
+    a=>`<g transform="translate(14,-40) scale(.6)">${banana()}</g>`,
+    a=>`<g transform="translate(8,-12) scale(.78)">${parrot(a)}</g>`],
+  pithi:[
+    a=>{ let bowl="M8,70 L102,70 C98,96 80,108 55,108 C30,108 12,96 8,70Z"; for(let x=22;x<=88;x+=11) bowl+=D(x,84,3,5);
+         const bird=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})">${P("M2,18 C8,8 20,6 28,12 L38,8 L32,16 C30,24 20,28 10,26 L4,31 L6,24 C3,22 1,20 2,18Z"+C(26,13,1.4))}</g>`;
+         return `<g fill="${a}">${P(bowl)}${P(R(4,66,102,6))}</g>`+bird(12,44,.9)+`<g transform="translate(98,40) scale(-1,1)">${bird(0,4,.9)}</g>`+P(C(48,54,2.6)+C(58,46,2)+C(64,57,2.4)); },
+    a=>{ let o=""; [[30,80,16,9,-20],[52,72,13,8,10],[72,82,15,8,-5],[44,92,12,7,25],[64,94,10,6,0]].forEach(([x,y,rx,ry,r])=>o+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="${a}"/>`);
+         return o+P("M20,64 C40,58 70,58 92,66 L92,68 C70,61 40,61 20,67Z")+`<path d="M38,72 l6,4 M58,66 l-4,5 M72,76 l5,3" stroke="#2d2b31" stroke-width="1.4"/>`; }],
+  garba:[
+    a=>{ let sk="M50,58 L64,58 C78,80 100,96 108,122 C98,118 90,126 80,120 C70,128 62,120 56,126 C46,118 38,128 28,120 C20,126 12,122 6,124 C14,96 36,80 50,58Z"; for(let x=24;x<=94;x+=12) sk+=C(x,108,2.4); for(let x=36;x<=80;x+=12) sk+=C(x,90,2.2);
+         return P(C(57,18,8))+P(C(64,13,4))+P("M50,30 L64,30 L63,60 L51,60Z")+P("M51,36 L30,16 L33,13 L54,32Z M63,36 L84,14 L87,17 L66,33Z")+
+           P("M22,24 L38,4 L41,6 L25,26Z M80,4 L96,24 L93,26 L77,6Z")+`<g fill="${a}">${P(sk)}</g>`; },
+    a=>`<g transform="rotate(-28 55 60)">${P(R(51,6,7,104)+R(51,24,7,3)+R(51,88,7,3),`fill="${a}"`)}</g><g transform="rotate(28 55 60)">${P(R(51,6,7,104)+R(51,24,7,3)+R(51,88,7,3))}</g>`+P(C(22,96,5)+C(88,96,5),`fill="${a}"`)],
+  hast:[
+    a=>{ const hand=(x,y,r,f)=>`<g transform="translate(${x},${y}) rotate(${r})" fill="${f}"><rect x="-30" y="-9" width="34" height="19" rx="4"/><rect x="0" y="-12" width="30" height="25" rx="8"/>`+
+           [0,1,2,3].map(i=>`<rect x="26" y="${-12+i*6.3}" width="${22-Math.abs(i-1.3)*4}" height="5.6" rx="2.8"/>`).join("")+`<rect x="16" y="-21" width="15" height="6.5" rx="3.2" transform="rotate(-28 16 -18)"/></g>`;
+         return hand(16,66,0,"#2d2b31")+hand(96,74,180,a)+`<path d="M14,80 C26,104 84,104 98,84" fill="none" stroke="#c9654e" stroke-width="2.6"/><circle cx="56" cy="98" r="5" fill="none" stroke="#c9654e" stroke-width="2.6"/>`; },
+    a=>`<path d="M55,22 C28,22 28,60 55,60 C82,60 82,22 55,22 M55,60 C28,60 28,98 55,98 C82,98 82,60 55,60" fill="none" stroke="#2d2b31" stroke-width="5"/><path d="M55,22 C40,22 40,40 55,40" fill="none" stroke="${a}" stroke-width="3"/>`+P(C(55,60,7))+P(R(51,98,8,8)+"M45,106 L65,106 L68,126 L42,126Z")],
+  reception:[
+    a=>P("M44,14 a34,34 0 1,0 34,52 a27,27 0 1,1 -34,-52Z",`fill="${a}"`)+P("M84,20 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3Z M94,62 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z M18,92 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z"),
+    a=>{ let o=`<path d="M4,6 C30,30 70,34 106,14" fill="none" stroke="#2d2b31" stroke-width="1.2"/>`;
+         [[18,18],[40,28],[64,29],[88,22]].forEach(([x,y],i)=>{ o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+14+i%2*14}" stroke="#2d2b31" stroke-width="1"/>`; const yy=y+14+i%2*14; o+=P(`M${x},${yy} L${x+10},${yy+13} L${x},${yy+28} L${x-10},${yy+13}Z`,`fill="${i%2?a:"#ee8b72"}"`)+`<path d="M${x},${yy+28} q-4,5 0,10 q4,5 0,10" fill="none" stroke="#2d2b31" stroke-width="1"/>`; });
+         return o; }]
+};
+const motifIcon = (m,a)=>`<svg viewBox="0 0 110 130">${MOTIF[m][0](a)}</svg>`;
+const ICON = {
+  pin:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`,
+  phone:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>`,
+  wa:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>`
+};
+const lace=(c)=>{ let o=`<svg class="lace-top" viewBox="0 0 400 24" preserveAspectRatio="none"><g fill="${c}">`; let d=R(0,0,400,8); for(let x=0;x<400;x+=20){ d+=`M${x},8 L${x+20},8 L${x+10},22Z`; } o+=P(d); let h=""; for(let x=10;x<400;x+=20) h+=C(x,4,1.6); o+=`</g><g fill="#f7f0e1">${P(h)}</g></svg>`; return o; };
+function starsSVG(){ let s=`<svg class="stars" viewBox="0 0 100 120" preserveAspectRatio="none">`; let seed=7; const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+  for(let i=0;i<70;i++){ const x=rnd()*100,y=rnd()*70,r=rnd()*.35+.12; s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#d3d6db" opacity="${(.4+rnd()*.6).toFixed(2)}"/>`; }
+  for(const [x,y] of [[7,8],[94,46],[5,50],[95,66],[22,62]]) s+=`<path d="M${x},${y-2.2} L${x+.6},${y-.6} L${x+2.2},${y} L${x+.6},${y+.6} L${x},${y+2.2} L${x-.6},${y+.6} L${x-2.2},${y} L${x-.6},${y-.6}Z" fill="#e6e8eb"/>`;
+  return s+"</svg>"; }
+const moonSVG=()=>{ let d=C(50,50,46); for(let i=0;i<16;i++){const a=i/16*Math.PI*2; d+=C(50+Math.cos(a)*36,50+Math.sin(a)*36,3.2);} d+=C(50,50,24); return `<svg class="moon" viewBox="0 0 100 100"><g fill="#f7f0e1">${P(d)}</g>${P(C(50,50,18),'fill="#f7f0e1"')}</svg>`; };
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const stage=$("#stage"), scene=$("#scene"), book=$("#book");
+const qs=new URLSearchParams(location.search);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches || qs.has("og");   /* ?og = still frame for the link preview */
+let L = ["en","gu","hi"].includes(qs.get("lang")) ? qs.get("lang") : (localStorage.getItem("sb-lang") || ((navigator.language||"").startsWith("gu")?"gu":(navigator.language||"").startsWith("hi")?"hi":"en"));
+let W=340, opened=false, cur=0, busy=false;
+const FLOOR=55, UP=190;        // floor page lies at 55°, a standing page at 190° (both measured from hanging straight down)
+const t=k=>T[L][k];
+
+/* ---------- pages ---------- */
+const PAGES = [];
+PAGES.push({ kind:"palace" });
+PAGES.push({ kind:"contents" });
+DATA.functions.forEach((f,i)=>PAGES.push({ kind:"fn", f, i }));
+PAGES.push({ kind:"ask" });
+PAGES.push({ kind:"plate" });
+
+function backHTML(p){
+  if(p.kind==="palace"){
+    const [a,b]=DATA.names[L];
+    return `<div class="bk night">${starsSVG()}${moonSVG()}<div style="position:relative;padding-top:4%">
+      <p class="invite-pre">${esc(t("pre"))}</p>
+      <h1 class="names">${esc(a)}<span class="amp">&amp;</span>${esc(b)}</h1>
+      ${t("post")?`<p class="invite-post">${esc(t("post"))}</p>`:""}
+      <p class="dateline">${esc(t("dateline"))}</p></div></div>`;
+  }
+  if(p.kind==="contents"){
+    const num=i=> L==="en" ? ["I","II","III","IV","V"][i] : L==="hi" ? String(i+1).replace(/\d/g,d=>"०१२३४५६७८९"[d]) : gd(i+1,L);
+    const rows=DATA.functions.map((f,i)=>`<li><button data-go="${i+2}"><span class="n">${num(i)}</span><span class="dot" style="background:${COL[f.color][0]}"></span><span class="t">${esc(f[L].name)}</span><span class="lead"></span><span class="d">${esc(f[L].short)}</span></button></li>`).join("");
+    return `<div class="bk" style="${deepBg("lilac")}">${lace(COL.lilac[0])}<p class="kicker">${esc(t("prologue"))}</p><h2 class="ptitle">${esc(t("contents"))}</h2><p class="psub">${esc(t("contentsSub"))}</p><div class="orn"><i></i></div>
+      <ul class="toc">${rows}<li class="sep"></li><li><button data-go="${PAGES.length-2}"><span class="n">·</span><span class="dot" style="background:${COL.sky[0]}"></span><span class="t">${esc(t("ask"))}</span><span class="lead"></span><span class="d">${gd(PAGES.length-1,L)}</span></button></li></ul></div>`;
+  }
+  if(p.kind==="fn"){
+    const f=p.f[L], c=COL[p.f.color];
+    return `<div class="bk" style="${deepBg(p.f.color)}">${lace(c[0])}<p class="kicker">${esc(t("chapter"))} ${gd(p.i+1,L)}</p><h2 class="ptitle${f.name.length>16?" long":""}">${esc(f.name)}</h2><p class="psub">${esc(f.day)}</p></div>`;
+  }
+  if(p.kind==="ask"){
+    const ppl=DATA.people.map(x=>{const [n,r]=x[L];const wa=`https://wa.me/${x.phone.replace(/\D/g,"")}?text=${encodeURIComponent(t("wamsg"))}`;
+      return `<div class="person"><div class="who"><b>${esc(n)}</b><span>${esc(r)}</span></div><a class="chip" href="tel:${x.phone}" aria-label="${esc(t("call"))} ${esc(n)}">${ICON.phone}</a><a class="chip wa" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(t("wa"))} ${esc(n)}">${ICON.wa}</a></div>`;}).join("");
+    return `<div class="bk" style="${deepBg("sky")}">${lace(COL.sky[0])}<p class="kicker">${esc(t("chapter"))} ${gd(6,L)}</p><h2 class="ptitle">${esc(t("ask"))}</h2><p class="psub">${esc(t("askSub"))}</p><div class="people">${ppl}</div><p class="pockets-hint">${esc(t("pockets"))}</p></div>`;
+  }
+  if(p.kind==="plate"){
+    const F=DATA.family[L];
+    return `<div class="bk" style="${deepBg("lilac")}">${lace(COL.lilac[0])}<div class="plate-wrap"><div class="plate"><div class="plate-in">
+      <svg class="emb" viewBox="0 0 300 360"><g fill="#9283a6">${gate()}</g></svg>
+      <div class="exlib">Ex libris</div><p class="belongs">${esc(t("belongs"))}</p><div class="fam">${esc(F.fam)}</div><div class="orn"><i></i></div>
+      <h4>${esc(t("blessings"))}</h4>${F.blessings.map(x=>`<p>${esc(x)}</p>`).join("")}
+      <h4>${esc(t("love"))}</h4>${F.love.map(x=>`<p>${esc(x)}</p>`).join("")}</div></div></div></div>`;
+  }
+}
+function floorText(p,idx){
+  const n=gd(idx+1,L);
+  if(p.kind==="palace") return `— ${n} —`;
+  if(p.kind==="fn") return `${esc(t("chapter"))} ${gd(p.i+1,L)} · <b>${esc(p.f[L].name)}</b>`;
+  if(p.kind==="plate") return esc(t("end"));
+  return `— ${n} —`;
+}
+/* layers: d = how far from the crease the layer stands, h = height, w = width, x = left; all in units of W */
+function layersFor(p){
+  const out=[];
+  const mirror=(w,svg)=>`<g transform="translate(${w},0) scale(-1,1)">${svg}</g>`;
+  if(p.kind==="palace"){
+    out.push({d:.10,w:1,x:0,h:.66,html:sheet("0 0 400 300",spires(),COL.ivory[0],COL.ivory[1])});
+    out.push({d:.22,w:1,x:0,h:.4,html:sheet("0 0 400 200",wall(),COL.lilac[0],COL.lilac[1])});
+    out.push({d:.42,w:.54,x:.23,h:.648,html:sheet("0 0 300 360",gate(),COL.coral[0],COL.coral[1]).replace("</svg>",couple()+"</svg>")});
+    out.push({d:.7,w:1,x:0,h:.46,html:sheet("0 0 400 260",`<g>${banana()}</g>${mirror(400,banana())}${bush(0,70,26)}${bush(52,60,18)}${bush(330,70,26)}${bush(288,60,18)}`,COL.pista[0],COL.pista[1])});
+    out.push({d:.95,w:.36,x:0,h:.26,ry:20,html:sheet("0 0 200 140",elephant(COL.coral[0]),COL.pista[0],COL.pista[1])});
+    out.push({d:.95,w:.2,x:.79,h:.29,ry:-20,html:sheet("0 0 120 170",parrot(COL.coral[0]),COL.pista[0],COL.pista[1])});
+  }
+  if(p.kind==="contents"){
+    out.push({d:.5,w:.3,x:.35,h:.36,html:sheet("0 0 300 360",gate(),COL.lilac[0],COL.lilac[1])});
+    out.push({d:.74,w:.36,x:.03,h:.25,ry:14,html:sheet("0 0 200 140",elephant(COL.coral[0]),COL.pista[0],COL.pista[1])});
+    out.push({d:.74,w:.36,x:.61,h:.25,ry:-14,html:sheet("0 0 200 140",mirror(200,elephant(COL.coral[0])),COL.pista[0],COL.pista[1])});
+  }
+  if(p.kind==="fn"){
+    const f=p.f, c=COL[f.color], x=f[L];
+    const card=`<div class="card${x.long?" long":""}" style="--c-d:${c[1]}">
+      <div class="time${x.long?" long":""}">${x.time.split(" · ").map(esc).join("<br>")}</div>
+      <div class="venue">${esc(x.venue)}</div>
+      <a class="btn tap" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(f.map)}" target="_blank" rel="noopener">${ICON.pin}${esc(t("directions"))}</a>
+      <hr class="rule"><div class="dress-l">${esc(t("dress"))}</div><div class="dress">${esc(x.dress)}</div>
+      <div class="sw">${f.swatches.map(s=>`<i style="background-color:${s}"></i>`).join("")}</div>
+      ${x.note?`<div class="note">${esc(x.note)}</div>`:""}</div>`;
+    out.push({d:.4,w:.84,x:.08,h:1.008,html:sheet("0 0 300 360",gate(),c[0],c[1])+card});
+    const m=MOTIF[f.motif], ink=shade(c[0],f.color==="char"?-.1:-.32), deep=shade(c[0],-.55), acc=f.color==="char"?COL.sky[0]:shade(c[0],.35);
+    out.push({d:.94,w:.32,x:-.01,h:.38,ry:16,html:sheet("0 0 110 130",m[0](acc),ink,deep)});
+    out.push({d:.94,w:.32,x:.69,h:.38,ry:-16,html:sheet("0 0 110 130",m[1](acc),ink,deep)});
+  }
+  if(p.kind==="ask"){
+    const pk=DATA.faq.map((q,i)=>{const c=COL[q.color];return `<button class="pocket" data-faq="${i}"><span class="slip">${esc(q[L][0])}</span><span class="pk" style="background:linear-gradient(${shade(c[0],.12)},${shade(c[0],-.12)})"></span></button>`;}).join("");
+    out.push({d:.86,w:.86,x:.07,h:.3,html:`<div class="pockets">${pk}</div>`});
+  }
+  if(p.kind==="plate"){
+    const img=`<img src="${DATA.photo}" alt="" onerror="this.outerHTML='<div class=ph>${sheet("0 0 300 360",couple(),"#2d2b31","#000000").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}</div>'">`;
+    out.push({d:.84,w:.44,x:.5,h:.5,ry:-14,html:`<div class="photo"><span class="corner c1"></span><span class="corner c2"></span>${img}<span class="corner c3"></span><span class="corner c4"></span><span class="cap">${esc(DATA.names[L].join(" & "))}</span></div>`});
+    out.push({d:.86,w:.22,x:.06,h:.31,ry:16,html:sheet("0 0 120 170",parrot(COL.coral[0]),COL.sky[0],COL.sky[1])});
+    out.push({d:.86,w:.22,x:.24,h:.31,ry:10,html:sheet("0 0 120 170",mirror(120,parrot(COL.coral[0])),COL.lilac[0],COL.lilac[1])});
+  }
+  return out;
+}
+
+/* ---------- DOM building ---------- */
+function coverHTML(){
+  const ini=DATA.initials.split("&").map(s=>s.trim());
+  const frame=R(16,18,268,324)+R(19,21,262,318) + R(25,27,250,306)+R(26.2,28.2,247.6,303.6);
+  const ros=(x,y)=>{ let d=C(x,y,10)+C(x,y,7.6); for(let i=0;i<8;i++){const a=i/8*Math.PI*2; d+=C(x+Math.cos(a)*13.5,y+Math.sin(a)*13.5,1.5);} return P(d); };
+  const rule=P(R(104,246,92,1)+D(150,246.5,4,4));
+  return `<div class="face front cover" id="coverFace"><span class="sheen"></span><span class="hinge"></span>
+    <div class="deboss"><svg viewBox="0 0 300 360"><g class="press">${P(frame)}${ros(40,42)}${ros(260,42)}${ros(40,318)}${ros(260,318)}</g>
+      <g class="ink" transform="translate(126,78) scale(.16)">${gate()}</g>
+      <text class="ini ink" x="150" y="214" text-anchor="middle">${esc(ini[0])}<tspan class="amp" dx="3">&amp;</tspan><tspan dx="3">${esc(ini[1]||"")}</tspan></text>
+      <g class="ink">${rule}</g></svg></div>
+    <p class="cover-kick" id="coverKick"></p><p class="cover-sub" id="coverSub"></p><span class="curl"></span><span class="pages-edge"></span>
+    <div class="ribbons" id="ribbons">${["gu","hi","en"].map(l=>`<button class="ribbon" data-l="${l}"><span>${{gu:"ગુજરાતી",hi:"हिन्दी",en:"English"}[l]}</span></button>`).join("")}</div>
+    <p class="cover-open" id="coverOpen"></p>
+  </div>`;
+}
+function makeLeaf(p,withCover){
+  const el=document.createElement("div"); el.className="leaf";
+  el.innerHTML=(withCover?coverHTML():`<div class="face front paper"></div>`)+`<div class="face back">${backHTML(p)}</div>`;
+  book.appendChild(el); return el;
+}
+let floorEl, floorSurface, leafEls=[], layerEls=[];
+function buildFloor(){
+  floorEl=document.createElement("div"); floorEl.className="floor";
+  floorEl.innerHTML=`<div class="floor-surface"><svg class="floor-lace" viewBox="0 0 400 20" preserveAspectRatio="none"><g fill="#c9b994">${P((()=>{let d="";for(let x=6;x<400;x+=16)d+=D(x,10,4,6);return d;})())}</g></svg><p class="floor-print" id="floorPrint"></p></div>`;
+  book.appendChild(floorEl); floorSurface=floorEl.firstChild;
+}
+function placeLayers(p){
+  layerEls.forEach(e=>e.remove()); layerEls=[];
+  layersFor(p).forEach(o=>{
+    const el=document.createElement("div"); el.className="layer";
+    el.style.cssText=`left:${o.x*W}px;width:${o.w*W}px;height:${o.h*W}px;top:${(o.d-o.h)*W}px;`;
+    el.dataset.ry=o.ry||0; el.innerHTML=o.html; floorEl.appendChild(el); layerEls.push(el);
+  });
+}
+const flatT = el=>`rotateX(-172deg) rotateY(${el.dataset.ry}deg)`;   /* folded flat, lying forward */
+const upT   = (el,a=-FLOOR)=>`rotateX(${a}deg) rotateY(${el.dataset.ry}deg)`;
+function standInstant(){ layerEls.forEach(el=>{ el.style.transform=upT(el); el.style.opacity=1; }); }
+async function popUp(){
+  if(RM){ standInstant(); return; }
+  const anims=layerEls.map((el,i)=>el.animate([
+      {transform:flatT(el),opacity:0},{transform:upT(el,-140),opacity:1,offset:.18},
+      {transform:upT(el,-FLOOR+7),opacity:1,offset:.78},{transform:upT(el),opacity:1}],
+    {duration:720,delay:i*120,easing:"cubic-bezier(.3,.6,.4,1)",fill:"forwards"}));
+  await Promise.all(anims.map(a=>a.finished));
+  layerEls.forEach(el=>{el.style.transform=upT(el);el.style.opacity=1;}); anims.forEach(a=>a.cancel());
+}
+async function foldDown(){
+  if(RM||!layerEls.length) return;
+  const n=layerEls.length;
+  const anims=layerEls.map((el,i)=>el.animate([{transform:upT(el),opacity:1},{transform:upT(el,-150),opacity:1,offset:.85},{transform:flatT(el),opacity:0}],
+    {duration:380,delay:i*40,easing:"cubic-bezier(.5,0,.8,.6)",fill:"forwards"}));
+  await Promise.all(anims.map(a=>a.finished));
+}
+const rot=(el,a)=>el.style.transform=`rotateX(${a}deg)`;
+function anim(el,from,to,ms,ease="cubic-bezier(.45,.05,.3,1)"){
+  if(RM){ rot(el,to); return Promise.resolve(); }
+  const a=el.animate([{transform:`rotateX(${from}deg)`},{transform:`rotateX(${to}deg)`}],{duration:ms,easing:ease,fill:"forwards"});
+  return a.finished.then(()=>{ rot(el,to); a.cancel(); });
+}
+
+/* ---------- layout ---------- */
+let creaseOpen=0, creaseClosed=0;
+function layout(){
+  const vw=innerWidth, vh=innerHeight;
+  W=Math.round(Math.min(vw*.9,440,(vh-118)/2.0));
+  document.documentElement.style.setProperty("--W",W+"px");
+  creaseOpen=Math.max(46+1.16*W, Math.min(vh-80-.86*W, (vh-2.0*W)/2+1.16*W));
+  creaseClosed=Math.max(20,(vh-1.2*W-.52*W)/2);
+  if(qs.has("og")){ W=Math.round(vh*.62); document.documentElement.style.setProperty("--W",W+"px"); creaseOpen=24+1.2*W; document.body.classList.add("og"); }
+  stage.style.perspectiveOrigin=`50% ${creaseOpen-.15*W}px`;
+  scene.style.transform=`translateY(${opened?creaseOpen:creaseClosed}px)`;
+  if(opened && !busy){ placeLayers(PAGES[cur]); standInstant(); } else if(busy) relayout=true;
+}
+
+let relayout=false;
+function idle(){ busy=false; if(relayout){ relayout=false; layout(); } }
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=L; localStorage.setItem("sb-lang",L);
+  document.title = `${DATA.names[L].join(" & ")} · ${t("dateline")}`;
+  const cs=$("#coverSub"); if(cs){ cs.textContent=t("story"); $("#coverOpen").textContent=t("open"); $("#coverKick").textContent=t("dateline"); }
+  document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  $("#hint").textContent=t("swipe"); $("#again").textContent=t("again"); $("#noteClose").textContent=t("close");
+  $("#prev").setAttribute("aria-label",t("prev")); $("#next").setAttribute("aria-label",t("next"));
+  leafEls.forEach(({el,p})=>{ el.querySelector(".face.back").innerHTML=backHTML(p); });
+  if(opened && !busy){ placeLayers(PAGES[cur]); standInstant(); }
+  updateUI();
+}
+function setLang(l){ if(l===L) return; L=l; applyLang(); }
+
+function updateUI(){
+  $("#count").textContent = opened ? `${t("page")} ${gd(cur+1,L)} ${t("of")} ${gd(PAGES.length,L)}` : "";
+  const fp=$("#floorPrint"); if(fp) fp.innerHTML = opened ? floorText(PAGES[cur],cur) : "";
+  $("#prev").disabled = !opened || cur===0;
+  $("#next").disabled = !opened || cur===PAGES.length-1;
+  document.body.classList.toggle("last", opened && cur===PAGES.length-1);
+}
+
+/* ---------- open / turn ---------- */
+let coverLeaf;
+function reset(){
+  book.innerHTML=""; leafEls=[]; layerEls=[]; opened=false; cur=0;
+  buildFloor(); rot(floorEl,0);
+  coverLeaf=makeLeaf(PAGES[0],true); rot(coverLeaf,.6); leafEls=[{el:coverLeaf,p:PAGES[0]}];
+  coverLeaf.querySelector("#coverFace").addEventListener("click",e=>{ if(e.target.closest(".ribbon")) return; openBook(); });
+  coverLeaf.querySelectorAll(".ribbon").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation(); setLang(b.dataset.l);}));
+  document.body.classList.remove("opened");
+  scene.style.transition="none"; layout(); applyLang();
+}
+async function openBook(){
+  if(opened||busy) return; busy=true; opened=true;
+  document.body.classList.add("opened");
+  scene.style.transition=RM?"none":"transform 1.2s cubic-bezier(.45,.05,.3,1)";
+  scene.style.transform=`translateY(${creaseOpen}px)`;
+  placeLayers(PAGES[0]); updateUI();
+  coverLeaf.classList.add("up");
+  await Promise.all([anim(coverLeaf,.6,UP,1400), anim(floorEl,0,FLOOR,1200)]);
+  await popUp(); idle();
+}
+let queued=null;
+async function goTo(n){
+  if(!opened||n<0||n>=PAGES.length) return;
+  if(busy){ queued=n; return; }
+  if(n===cur) return; busy=true;
+  const fwd=n>cur, p=PAGES[n];
+  await foldDown();
+  if(fwd){
+    const el=makeLeaf(p,false); rot(el,FLOOR+.5); el.classList.add("up");
+    const old=leafEls[leafEls.length-1]; old.el.style.transform=`rotateX(${UP+.6}deg)`;
+    leafEls.push({el,p});
+    await anim(el,FLOOR+.5,UP,820);
+    if(leafEls.length>2){ const x=leafEls.splice(0,leafEls.length-2); x.forEach(o=>o.el.remove()); }
+  }else{
+    const top=leafEls.pop();
+    const el=makeLeaf(p,n===0); rot(el,UP+.6); el.classList.add("up"); book.insertBefore(el,top.el);
+    leafEls.push({el,p});
+    await anim(top.el,UP,FLOOR+.5,780);
+    top.el.remove(); rot(el,UP);
+  }
+  cur=n; placeLayers(p); updateUI();
+  await popUp(); idle();
+  if(queued!==null){ const q=queued; queued=null; goTo(q); }
+}
+const next=()=>goTo((queued??cur)+1), prev=()=>goTo((queued??cur)-1);
+
+/* ---------- events ---------- */
+$("#mini").innerHTML=["gu","hi","en"].map(l=>`<button data-l="${l}" aria-label="${{gu:"ગુજરાતી",hi:"हिन्दी",en:"English"}[l]}">${{gu:"ગુ",hi:"हि",en:"En"}[l]}</button>`).join("");
+$("#mini").addEventListener("click",e=>{const b=e.target.closest("[data-l]"); if(b) setLang(b.dataset.l);});
+$("#next").onclick=next; $("#prev").onclick=prev;
+$("#again").onclick=()=>{ if(busy) return; stage.animate([{opacity:1},{opacity:0}],{duration:300}).finished.then(()=>{ reset(); stage.animate([{opacity:0},{opacity:1}],{duration:400}); }); };
+book.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){ goTo(+g.dataset.go); return; }
+  const q=e.target.closest("[data-faq]"); if(q){ const f=DATA.faq[+q.dataset.faq][L]; $("#noteQ").textContent=f[1]; $("#noteA").textContent=f[2]; $("#noteOv").classList.add("show"); }
+});
+$("#noteOv").addEventListener("click",e=>{ if(e.target.id==="noteOv"||e.target.id==="noteClose") $("#noteOv").classList.remove("show"); });
+let ty=null, tx=null;
+stage.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
+stage.addEventListener("touchmove",e=>{ if(ty!==null && e.cancelable) e.preventDefault(); },{passive:false});
+stage.addEventListener("touchend",e=>{ if(ty===null) return; const dy=e.changedTouches[0].clientY-ty, dx=e.changedTouches[0].clientX-tx; ty=null;
+  if(Math.abs(dy)<45||Math.abs(dy)<Math.abs(dx)*1.2) return;
+  if(busy) return;                                   /* a swipe during a turn is ignored, never queued */
+  if(!opened){ if(dy<0) openBook(); return; } dy<0?next():prev(); });
+/* trackpads and wheels send dozens of events per flick: add them up, turn once, then wait for the flick to die down */
+let wAcc=0, wLock=0, wQuiet;
+stage.addEventListener("wheel",e=>{ e.preventDefault(); const now=performance.now();
+  clearTimeout(wQuiet); wQuiet=setTimeout(()=>{ wAcc=0; },160);
+  if(busy || now<wLock){ wLock=Math.max(wLock,now+220); wAcc=0; return; }
+  wAcc+=e.deltaY; if(Math.abs(wAcc)<50) return;
+  const dir=Math.sign(wAcc); wAcc=0; wLock=now+700;
+  if(!opened){ if(dir>0) openBook(); return; } dir>0?next():prev(); },{passive:false});
+addEventListener("keydown",e=>{ if(e.repeat) return; if(["ArrowDown","ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); opened?next():openBook(); } if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); prev(); } if(e.key==="Escape") $("#noteOv").classList.remove("show"); });
+addEventListener("resize",()=>{ layout(); });
+
+reset();
+
+if(qs.has("og")) openBook();
+
+/* ?demo : plays itself for screen-recorded reels */
+if(qs.has("demo")){
+  const step=+(qs.get("demo")||0)||3800;
+  (async()=>{ await new Promise(r=>setTimeout(r,1600)); await openBook();
+    for(let i=1;i<PAGES.length;i++){ await new Promise(r=>setTimeout(r,step)); await goTo(i); } })();
+}
+</script>
+</body>
+</html>
